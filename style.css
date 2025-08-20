@@ -5,7 +5,7 @@
   font-family: "Courier New", Courier, monospace;
 }
 
-
+/*    HOME PAGE  */
 .checkerHome {
   background: linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0)),
     url(imges/Table.png);
@@ -22,6 +22,7 @@
   overflow: hidden;
 }
 
+/*    ALL INPUTS    */
 .forgeContents {
   display: flex;
   flex-direction: column;
@@ -33,28 +34,26 @@
   transform: translateY(-80px);
 }
 
+/*     THE FORGE LOGO   */
 .forgeImgBox {
   position: static;
+  perspective: 800px;
 }
 
 .logo {
   width: clamp(120px, 18vw, 220px);
   height: clamp(120px, 18vw, 220px);
-  transition: transform 0.1s ease-out;
+  transition: transform 0.15s ease-out;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .logo img {
   border: 3px solid #fff;
   border-radius: 100%;
-  transition: box-shadow 0.3s ease;
 }
 
-.logo:hover img {
-  box-shadow: 0 10px 30px rgba(245, 89, 32, 0.3);
-}
-
-
+/*    THE CHECKER    */
 .checkAllContents {
   position: relative;
 }
@@ -137,6 +136,7 @@
   font-size: clamp(14px, 1.8vw, 24px);
 }
 
+/*  THE OUTPUT   */
 .output {
   background: linear-gradient(
     to top right,
@@ -168,7 +168,7 @@
   border: none;
   background: none;
 }
-
+/*  SOCIAL MEDIA LINKS   */
 .socials {
   display: flex;
   flex-direction: row;
@@ -202,6 +202,7 @@
   color: orangered;
 }
 
+/* footer */
 
 .footer {
   position: absolute;

@@ -6,6 +6,7 @@ const outputText = document.querySelector("#outputText");
 const hiddenOutput = document.querySelector(".hiddenOutput");
 const closeOutput = document.querySelector(".closeOutput");
 const legacyClick = document.querySelector(".findText") || document.querySelector(".findButton");
+const forgeLogo = document.getElementById("forgeLogo");
 
 const allowlistedAddresses = new Set([
   "0x83efd965ee63eaBcC06B6ab825846064654a5461",
@@ -55,30 +56,42 @@ closeOutput.addEventListener("click", function () {
   hiddenOutput.classList.add("hiddenOutput");
 });
 
-const logo = document.querySelector(".logo");
-let isHovering = false;
+// Cursor-follow hover effect for the Forge logo
+if (forgeLogo) {
+  const maxTiltDeg = 12;
+  const maxTranslate = 10; // px
 
-logo.addEventListener("mouseenter", () => {
-  isHovering = true;
-});
+  function handleMove(e) {
+    const rect = forgeLogo.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = e.clientX - cx;
+    const dy = e.clientY - cy;
 
-logo.addEventListener("mouseleave", () => {
-  isHovering = false;
-  logo.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-});
+    const nx = dx / (rect.width / 2);
+    const ny = dy / (rect.height / 2);
 
-logo.addEventListener("mousemove", (e) => {
-  if (!isHovering) return;
-  
-  const rect = logo.getBoundingClientRect();
-  const centerX = rect.left + rect.width / 2;
-  const centerY = rect.top + rect.height / 2;
-  
-  const mouseX = e.clientX - centerX;
-  const mouseY = e.clientY - centerY;
-  
-  const rotateX = (mouseY / (rect.height / 2)) * -15;
-  const rotateY = (mouseX / (rect.width / 2)) * 15;
-  
-  logo.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-});
+    const clampedX = Math.max(-1, Math.min(1, nx));
+    const clampedY = Math.max(-1, Math.min(1, ny));
+
+    const rotateX = (-clampedY) * maxTiltDeg;
+    const rotateY = (clampedX) * maxTiltDeg;
+    const translateX = clampedX * maxTranslate;
+    const translateY = clampedY * maxTranslate;
+
+    forgeLogo.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  }
+
+  function resetTransform() {
+    forgeLogo.style.transform = "translate3d(0,0,0) rotateX(0) rotateY(0)";
+  }
+
+  forgeLogo.addEventListener("mousemove", handleMove);
+  forgeLogo.addEventListener("mouseleave", resetTransform);
+  forgeLogo.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches[0]) {
+      handleMove(e.touches[0]);
+    }
+  }, { passive: true });
+  forgeLogo.addEventListener("touchend", resetTransform, { passive: true });
+}
