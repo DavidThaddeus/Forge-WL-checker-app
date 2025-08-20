@@ -1,0 +1,344 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Courier New", Courier, monospace;
+}
+
+
+.checkerHome {
+  background: linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0)),
+    url(imges/Table.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.forgeContents {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+  transform: translateY(-80px);
+}
+
+.forgeImgBox {
+  position: static;
+}
+
+.logo {
+  width: clamp(120px, 18vw, 220px);
+  height: clamp(120px, 18vw, 220px);
+  transition: transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+.logo img {
+  border: 3px solid #fff;
+  border-radius: 100%;
+  transition: box-shadow 0.3s ease;
+}
+
+.logo:hover img {
+  box-shadow: 0 10px 30px rgba(245, 89, 32, 0.3);
+}
+
+
+.checkAllContents {
+  position: relative;
+}
+
+.checker {
+  position: relative;
+  width: auto;
+  max-width: none;
+  flex: 1 1 auto;
+}
+
+.checkFind {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: min(92vw, 960px);
+  margin: 0 auto;
+  justify-content: center;
+}
+
+.checker input {
+  width: 100%;
+  padding: 10px 12px 10px 14px;
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+  outline: none;
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: 1px;
+  border: 1px solid #ddd;
+}
+
+.checker input::placeholder {
+  color: #8e8e8e;
+  opacity: 1;
+}
+
+.find {
+  width: clamp(110px, 14vw, 200px);
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+  background-color: rgba(245, 89, 32, 0.897);
+  padding: 8px 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.findButton {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.1em;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.find, .findButton {
+  cursor: pointer;
+}
+
+.findText {
+  color: #fff;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 800;
+  margin: 0;
+}
+
+.forgeText {
+  display: flex;
+  padding-top: 15px;
+}
+
+.forgeText p {
+  color: #fff;
+  font-size: clamp(14px, 1.8vw, 24px);
+}
+
+.output {
+  background: linear-gradient(
+    to top right,
+    rgba(255, 68, 0, 0.705),
+    rgba(255, 166, 0, 0.404)
+  );
+  color: #fff;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 24px);
+  padding: clamp(16px, 2vw, 28px) clamp(12px, 2vw, 20px);
+  border: 1px solid #fff;
+  width: min(92vw, 760px);
+  z-index: 2;
+}
+
+.hiddenOutput {
+  display: none;
+}
+
+.closeOutput {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  font-size: clamp(22px, 2.6vw, 32px);
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.socials {
+  display: flex;
+  flex-direction: row;
+  top: 90%;
+  position: absolute;
+}
+.socialDiscord {
+  padding-right: 20px;
+}
+
+.socialTwitter {
+  padding-left: 20px;
+}
+.twitterLogo {
+  color: #fff;
+  font-size: 23px;
+  position: absolute;
+}
+
+.twitterLogo:hover {
+  color: orangered;
+}
+
+.discordLogo {
+  color: #fff;
+  font-size: 23px;
+  position: absolute;
+}
+
+.discordLogo:hover {
+  color: orangered;
+}
+
+
+.footer {
+  position: absolute;
+  top: 96%;
+  width: 100%;
+  text-align: center;
+}
+
+.footer p {
+  color: #fff;
+  font-size: 14px;
+  padding: 2px 0 2px 0;
+}
+
+@media (max-width: 640px) {
+  .checkFind {
+    flex-direction: row;
+    gap: 0;
+    width: 92vw;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  
+  .checker {
+    width: auto;
+    flex: 1;
+    max-width: 60vw;
+  }
+  
+  .find {
+    width: clamp(100px, 20vw, 150px);
+    border-radius: 0 9999px 9999px 0;
+  }
+  
+  .checker input {
+    border-radius: 9999px 0 0 9999px;
+    text-align: left;
+  }
+  
+  .logo {
+    width: 140px;
+    height: 140px;
+  }
+  .forgeContents {
+    transform: translateY(-40px);
+  }
+  .forgeText p {
+    font-size: clamp(14px, 1.6vw, 18px);
+    text-align: center;
+  }
+  .output {
+    width: 92vw;
+    padding: 20px 12px;
+  }
+  .closeOutput {
+    font-size: 1.5rem;
+    top: 0.3rem;
+    right: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkFind {
+    width: 90vw;
+    gap: 0;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  
+  .checker {
+    max-width: 65vw;
+  }
+  
+  .find {
+    width: clamp(90px, 18vw, 120px);
+  }
+  
+  .logo {
+    width: 120px;
+    height: 120px;
+  }
+  .forgeContents {
+    transform: translateY(-20px);
+    gap: 16px;
+  }
+  .forgeText p {
+    font-size: clamp(12px, 1.4vw, 16px);
+  }
+  .checker input {
+    font-size: 0.85em;
+    padding: 8px 10px;
+  }
+  .findText {
+    font-size: 1em;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .logo {
+    width: 180px;
+    height: 180px;
+  }
+  .forgeContents {
+    transform: translateY(-60px);
+  }
+  .checker {
+    width: 85vw;
+    max-width: 700px;
+  }
+  .forgeText p {
+    font-size: clamp(16px, 1.8vw, 22px);
+  }
+  .output {
+    width: 85vw;
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .checker {
+    max-width: 900px;
+  }
+  .output {
+    max-width: 800px;
+  }
+}
+
+@media (max-height: 600px) {
+  .forgeContents {
+    transform: translateY(-40px);
+    gap: 16px;
+  }
+  .logo {
+    width: 140px;
+    height: 140px;
+  }
+  .forgeText p {
+    font-size: 20px;
+  }
+}
