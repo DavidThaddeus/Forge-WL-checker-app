@@ -56,6 +56,10 @@
 /*    THE CHECKER    */
 .checkAllContents {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
 .checker {
@@ -68,10 +72,11 @@
 .checkFind {
   display: flex;
   flex-direction: row;
-  align-items: stretch;
+  align-items: center;
   width: min(92vw, 960px);
   margin: 0 auto;
   justify-content: center;
+  gap: 0;
 }
 
 .checker input {
@@ -99,6 +104,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  height: auto;
 }
 
 .findButton {
@@ -128,12 +134,16 @@
 
 .forgeText {
   display: flex;
-  padding-top: 15px;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 960px);
 }
 
 .forgeText p {
   color: #fff;
   font-size: clamp(14px, 1.8vw, 24px);
+  margin: 0;
+  text-align: center;
 }
 
 /*  THE OUTPUT   */
@@ -217,86 +227,215 @@
   padding: 2px 0 2px 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .checkerHome {
+    background-size: cover;
+  }
+
   .checkFind {
     flex-direction: row;
     gap: 0;
-    width: 92vw;
+    width: 90vw;
     justify-content: center;
     margin: 0 auto;
   }
-  
+
   .checker {
     width: auto;
     flex: 1;
-    max-width: 60vw;
+    max-width: 65vw;
   }
-  
+
   .find {
-    width: clamp(100px, 20vw, 150px);
+    width: clamp(90px, 18vw, 150px);
     border-radius: 0 9999px 9999px 0;
   }
-  
+
   .checker input {
     border-radius: 9999px 0 0 9999px;
     text-align: left;
+    font-size: 0.95em;
+    padding: 9px 11px;
   }
-  
+
   .logo {
-    width: 140px;
-    height: 140px;
+    width: clamp(120px, 16vw, 160px);
+    height: clamp(120px, 16vw, 160px);
   }
+
   .forgeContents {
     transform: translateY(-40px);
+    gap: 18px;
   }
+
+  .forgeText {
+    width: 90vw;
+  }
+
   .forgeText p {
-    font-size: clamp(14px, 1.6vw, 18px);
+    font-size: clamp(13px, 1.6vw, 20px);
     text-align: center;
   }
+
   .output {
-    width: 92vw;
-    padding: 20px 12px;
+    width: 90vw;
+    padding: 18px 12px;
+    top: calc(100% + 20px);
   }
+
   .closeOutput {
     font-size: 1.5rem;
     top: 0.3rem;
     right: 0.4rem;
   }
+
+  .socials {
+    top: 92%;
+  }
+
+  .footer {
+    top: 97%;
+  }
+
+  .footer p {
+    font-size: 12px;
+  }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .checkFind {
-    width: 90vw;
+    width: 88vw;
     gap: 0;
     justify-content: center;
     margin: 0 auto;
   }
-  
+
   .checker {
-    max-width: 65vw;
+    flex: 1;
+    max-width: 70vw;
   }
-  
+
+  .checker input {
+    font-size: 0.9em;
+    padding: 8px 10px;
+  }
+
   .find {
-    width: clamp(90px, 18vw, 120px);
+    width: clamp(85px, 16vw, 120px);
   }
-  
+
+  .findText {
+    font-size: 0.95em;
+  }
+
   .logo {
-    width: 120px;
-    height: 120px;
+    width: clamp(100px, 14vw, 140px);
+    height: clamp(100px, 14vw, 140px);
   }
+
   .forgeContents {
-    transform: translateY(-20px);
+    transform: translateY(-30px);
     gap: 16px;
   }
-  .forgeText p {
-    font-size: clamp(12px, 1.4vw, 16px);
+
+  .forgeText {
+    width: 88vw;
   }
+
+  .forgeText p {
+    font-size: clamp(12px, 1.3vw, 16px);
+  }
+
+  .output {
+    width: 88vw;
+    padding: 16px 10px;
+  }
+
+  .closeOutput {
+    font-size: 1.3rem;
+  }
+
+  .socials {
+    top: 91%;
+  }
+
+  .footer {
+    top: 96%;
+  }
+
+  .footer p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkFind {
+    width: 85vw;
+    gap: 0;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .checker {
+    max-width: 70vw;
+  }
+
   .checker input {
     font-size: 0.85em;
     padding: 8px 10px;
+    border-radius: 9999px 0 0 9999px;
   }
+
+  .find {
+    width: clamp(80px, 16vw, 110px);
+    border-radius: 0 9999px 9999px 0;
+  }
+
   .findText {
-    font-size: 1em;
+    font-size: 0.9em;
+  }
+
+  .logo {
+    width: clamp(90px, 12vw, 120px);
+    height: clamp(90px, 12vw, 120px);
+  }
+
+  .forgeContents {
+    transform: translateY(-25px);
+    gap: 14px;
+  }
+
+  .forgeText {
+    width: 85vw;
+  }
+
+  .forgeText p {
+    font-size: clamp(11px, 1.2vw, 14px);
+    padding: 0 8px;
+  }
+
+  .output {
+    width: 85vw;
+    padding: 14px 8px;
+    top: calc(100% + 16px);
+  }
+
+  .closeOutput {
+    font-size: 1.2rem;
+    top: 0.3rem;
+    right: 0.3rem;
+  }
+
+  .socials {
+    top: 90%;
+  }
+
+  .footer {
+    top: 95%;
+  }
+
+  .footer p {
+    font-size: 10px;
   }
 }
 
